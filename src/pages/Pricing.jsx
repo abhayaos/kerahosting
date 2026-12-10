@@ -52,7 +52,7 @@ function Pricing() {
                 <tr className="border-b border-hairline">
                   <th className="px-6 py-4 text-sm font-semibold text-ink">Feature</th>
                   {plans.map((p) => (
-                    <th key={p.id} className={`px-6 py-4 text-center font-pixel text-sm font-semibold ${p.featured ? "border-t-4 border-accent-banana bg-surface-dark text-white" : "text-ink"}`}>
+                    <th key={p.id} className={`px-6 py-4 text-center font-sans text-sm font-semibold ${p.featured ? "border-t-4 border-accent-banana bg-surface-dark text-white" : "text-ink"}`}>
                       {p.name}
                     </th>
                   ))}

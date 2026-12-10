@@ -19,7 +19,7 @@ function PageNotFound() {
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             to="/"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 border-2 border-primary bg-primary px-[18px] font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:w-auto"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 border-2 border-primary bg-primary px-[18px] font-sans text-sm font-semibold text-on-primary shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:w-auto"
           >
             <Home size={17} /> Back to Home
           </Link>

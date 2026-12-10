@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight, Check, Zap, ShieldCheck, DatabaseBackup, Globe2, Mail,
@@ -19,7 +19,7 @@ function DashboardMockup() {
     { domain: "studio.lol", plan: "Pro", status: "Live" },
   ];
   return (
-    <div className="mx-auto mt-14 w-full max-w-4xl overflow-hidden border-2 border-ink bg-canvas text-left shadow-pixel-lg">
+    <div className="page-enter mx-auto mt-14 w-full max-w-4xl overflow-hidden border-2 border-ink bg-canvas text-left shadow-pixel-lg" style={{ animationDelay: "0.15s" }}>
       {/* Browser chrome */}
       <div className="flex items-center gap-3 border-b-2 border-ink bg-surface-night px-4 py-3">
         <span className="flex gap-1.5">
@@ -65,7 +65,7 @@ function DashboardMockup() {
               { label: "Load time", value: "0.4s" },
             ].map((s) => (
               <div key={s.label} className="bg-canvas-soft px-3 py-3">
-                <p className="font-pixel text-lg font-semibold tracking-tight text-ink">{s.value}</p>
+                <p className="font-sans text-lg font-semibold tracking-tight text-ink">{s.value}</p>
                 <p className="text-xs text-muted">{s.label}</p>
               </div>
             ))}
@@ -74,7 +74,7 @@ function DashboardMockup() {
           <div className="mt-4 border-2 border-ink bg-surface-dark p-4 font-mono text-[13px] leading-6 text-on-dark-soft shadow-pixel-sm">
             <p className="flex items-center gap-2 text-white"><Terminal size={13} /> Deploy</p>
             <p><span className="text-accent-bright">$</span> kera deploy --production</p>
-            <p><span className="text-success">✓</span> Live at yourshop.com <span className="text-muted">(312ms)</span></p>
+            <p><span className="text-success">✓</span> Live at yourshop.com <span className="text-muted">(312ms)</span><span className="cursor-blink"> _</span></p>
           </div>
 
           <p className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-ink">
@@ -82,6 +82,40 @@ function DashboardMockup() {
           </p>
         </div>
       </div>
+    </div>
+  );
+}
+
+/* Golden pixel embers rising through the hero (Wukong-style sparks). */
+function HeroSparks() {
+  const sparks = useMemo(() => {
+    const colors = ["#ffd426", "#47c2ff", "#ffffff", "#ffd426", "#ff8c1a"];
+    return Array.from({ length: 24 }, (_, i) => ({
+      left: (i * 41 + 7) % 97,
+      bottom: (i * 13) % 36,
+      size: [4, 4, 6, 6, 8][i % 5],
+      color: colors[i % colors.length],
+      duration: 3.2 + ((i * 7) % 10) / 3,
+      delay: ((i * 11) % 40) / 10,
+    }));
+  }, []);
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {sparks.map((s, i) => (
+        <span
+          key={i}
+          className="spark"
+          style={{
+            left: `${s.left}%`,
+            bottom: `${s.bottom}%`,
+            width: s.size,
+            height: s.size,
+            background: s.color,
+            animationDuration: `${s.duration}s`,
+            animationDelay: `${s.delay}s`,
+          }}
+        />
+      ))}
     </div>
   );
 }
@@ -135,6 +169,7 @@ function Home() {
     <>
       {/* Hero */}
       <section className="hero-sky overflow-hidden">
+        <HeroSparks />
         <div className={`${container} flex flex-col items-center pt-20 pb-16 text-center lg:pt-24`}>
           <Badge><span className="h-1.5 w-1.5 rounded-none bg-success" /> Hosting company based in Nepal</Badge>
           <h1 className="display-mega mt-6 max-w-3xl text-ink">
@@ -181,11 +216,11 @@ function Home() {
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => (
-              <div key={f.title} className="border-2 border-hairline-strong bg-canvas p-6 shadow-card-hover">
+              <div key={f.title} className="border-2 border-hairline-strong bg-canvas p-6 shadow-card-hover transition-transform duration-200 hover:-translate-y-1 hover:shadow-pixel">
                 <span className="flex h-10 w-10 items-center justify-center bg-accent-banana border-2 border-ink text-ink">
                   <f.icon size={19} />
                 </span>
-                <h3 className="mt-4 font-pixel text-lg font-semibold text-ink">{f.title}</h3>
+                <h3 className="mt-4 font-sans text-lg font-semibold text-ink">{f.title}</h3>
                 <p className="mt-2 text-[15px] leading-6 text-body">{f.text}</p>
               </div>
             ))}
@@ -243,7 +278,7 @@ function Home() {
                 <span className="flex h-8 w-8 items-center justify-center bg-accent-banana border-2 border-ink font-mono text-[13px] font-medium text-ink">
                   {s.n}
                 </span>
-                <h3 className="mt-4 font-pixel text-lg font-semibold text-ink">{s.title}</h3>
+                <h3 className="mt-4 font-sans text-lg font-semibold text-ink">{s.title}</h3>
                 <p className="mt-2 text-[15px] leading-6 text-body">{s.text}</p>
               </div>
             ))}
@@ -291,7 +326,7 @@ function Home() {
                 className="h-11 w-full border-2 border-hairline-strong bg-canvas pr-4 pl-11 font-mono text-base text-ink placeholder:text-muted focus:border-ink focus:shadow-pixel-banana focus:outline-none"
               />
             </div>
-            <button type="submit" className="inline-flex h-11 shrink-0 items-center border-2 border-primary bg-primary px-5 font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+            <button type="submit" className="inline-flex h-11 shrink-0 items-center border-2 border-primary bg-primary px-5 font-sans text-sm font-semibold text-on-primary shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
               Search
             </button>
           </form>

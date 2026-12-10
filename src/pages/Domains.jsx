@@ -78,7 +78,7 @@ function Domains() {
                 className="h-12 w-full border-2 border-hairline-strong bg-canvas pr-4 pl-11 font-mono text-base text-ink placeholder:text-muted focus:border-ink focus:shadow-pixel-banana focus:outline-none"
               />
             </div>
-            <button type="submit" className="inline-flex h-12 shrink-0 items-center border-2 border-primary bg-primary px-6 font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+            <button type="submit" className="inline-flex h-12 shrink-0 items-center border-2 border-primary bg-primary px-6 font-sans text-sm font-semibold text-on-primary shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
               Search
             </button>
           </form>
@@ -107,7 +107,7 @@ function Domains() {
                     )}
                     <span className="text-sm whitespace-nowrap text-body">{formatNPR(r.price)}/yr</span>
                     {r.available ? (
-                      <Link to="/register" className="inline-flex h-9 items-center gap-1.5 border-2 border-primary bg-primary px-4 font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+                      <Link to="/register" className="inline-flex h-9 items-center gap-1.5 border-2 border-primary bg-primary px-4 font-sans text-sm font-semibold text-on-primary shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
                         Register <ArrowRight size={14} />
                       </Link>
                     ) : null}
@@ -129,10 +129,10 @@ function Domains() {
             />
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {tlds.map((t) => (
-                <div key={t.ext} className="border-2 border-hairline-strong bg-canvas p-6 shadow-card-hover">
+                <div key={t.ext} className="border-2 border-hairline-strong bg-canvas p-6 shadow-card-hover transition-transform duration-200 hover:-translate-y-1 hover:shadow-pixel">
                   <p className="font-mono text-xl font-medium text-ink">{t.ext}</p>
                   <p className="mt-1 text-sm text-muted">{t.note}</p>
-                  <p className="mt-4 font-pixel text-lg font-semibold text-ink">
+                  <p className="mt-4 font-sans text-lg font-semibold text-ink">
                     {formatNPR(t.price)}<span className="text-sm font-normal text-body"> /year</span>
                   </p>
                 </div>
@@ -149,7 +149,7 @@ function Domains() {
             ].map((f) => (
               <div key={f.title} className="border-2 border-hairline-strong bg-canvas p-6">
                 <span className="flex h-10 w-10 items-center justify-center bg-accent-banana border-2 border-ink text-ink"><f.icon size={19} /></span>
-                <h3 className="mt-4 font-pixel text-lg font-semibold text-ink">{f.title}</h3>
+                <h3 className="mt-4 font-sans text-lg font-semibold text-ink">{f.title}</h3>
                 <p className="mt-2 text-[15px] leading-6 text-body">{f.text}</p>
               </div>
             ))}

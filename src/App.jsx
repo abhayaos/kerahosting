@@ -13,20 +13,39 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import PageNotFound from "./pages/PageNotFound.jsx";
 
-function ScrollToTop() {
+/** On route change: jump to top, then reveal each section as it enters the viewport. */
+function PageEffects() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
+    const els = document.querySelectorAll("section");
+    els.forEach((el) => el.classList.add("reveal-init"));
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("revealed"));
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, [pathname]);
   return null;
 }
 
-function App() {
+/** Keyed by route so every page change gets an entrance animation. */
+function AnimatedRoutes() {
+  const { pathname } = useLocation();
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Header />
-      <Navbar />
+    <div key={pathname} className="page-enter">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/hosting" element={<Hosting />} />
@@ -38,6 +57,17 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="*" element={<PageNotFound />} />
       </Routes>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <PageEffects />
+      <Header />
+      <Navbar />
+      <AnimatedRoutes />
       <Footer />
     </BrowserRouter>
   );

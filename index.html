@@ -2,6 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      /* Dark theme by default; stored choice wins. Runs before paint. */
+      (function () {
+        try {
+          if (localStorage.getItem("kera-theme") !== "light") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Kera Hosting — fast, affordable web hosting and domains from Nepal. NVMe storage, free SSL, daily backups, and support in English and Nepali." />

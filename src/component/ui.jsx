@@ -13,7 +13,7 @@ export function RainbowRule({ className = "" }) {
 export function Badge({ children, dark = false }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 border-2 px-2.5 py-1 font-pixel text-xs font-semibold tracking-[0.96px] uppercase ${
+      className={`inline-flex items-center gap-2 border-2 px-2.5 py-1 font-sans text-xs font-semibold tracking-[0.96px] uppercase ${
         dark
           ? "border-ink bg-surface-dark-elevated text-on-dark-soft"
           : "border-ink bg-surface-strong text-ink"
@@ -25,13 +25,13 @@ export function Badge({ children, dark = false }) {
 }
 
 const btnBase =
-  "inline-flex h-10 items-center justify-center gap-2 px-[18px] font-pixel text-sm font-semibold tracking-[0.28px] transition-all active:translate-x-[2px] active:translate-y-[2px]";
+  "inline-flex h-10 items-center justify-center gap-2 px-[18px] font-sans text-sm font-semibold tracking-[0.28px] transition-all active:translate-x-[2px] active:translate-y-[2px]";
 
 export function PrimaryLink({ to, children, className = "" }) {
   return (
     <Link
       to={to}
-      className={`${btnBase} border-2 border-primary bg-primary text-white shadow-pixel-banana hover:bg-primary-active active:shadow-pixel-banana-sm ${className}`}
+      className={`${btnBase} border-2 border-primary bg-primary text-on-primary shadow-pixel-banana hover:bg-primary-active active:shadow-pixel-banana-sm ${className}`}
     >
       {children}
     </Link>
@@ -73,8 +73,8 @@ export function BillingToggle({ billing, setBilling }) {
           role="tab"
           aria-selected={billing === o.id}
           onClick={() => setBilling(o.id)}
-          className={`px-4 py-2 font-pixel text-sm font-semibold transition-colors ${
-            billing === o.id ? "bg-primary text-white" : "text-body hover:text-ink"
+          className={`px-4 py-2 font-sans text-sm font-semibold transition-colors ${
+            billing === o.id ? "bg-primary text-on-primary" : "text-body hover:text-ink"
           }`}
         >
           {o.label}
@@ -97,9 +97,9 @@ export function PricingCard({ plan, billing }) {
     >
       {dark ? <div aria-hidden="true" className="-mx-8 -mt-8 mb-6 h-2 bg-accent-banana" /> : null}
       <div className="flex items-center justify-between gap-3">
-        <h3 className="font-pixel text-xl font-semibold">{plan.name}</h3>
+        <h3 className="font-sans text-xl font-semibold">{plan.name}</h3>
         {plan.badge ? (
-          <span className="border-2 border-ink bg-accent-banana px-2.5 py-1 font-pixel text-[11px] font-semibold tracking-[0.88px] text-ink uppercase">
+          <span className="border-2 border-ink bg-accent-banana px-2.5 py-1 font-sans text-[11px] font-semibold tracking-[0.88px] text-ink uppercase">
             {plan.badge}
           </span>
         ) : null}
@@ -127,10 +127,10 @@ export function PricingCard({ plan, billing }) {
 
       <Link
         to="/register"
-        className={`mt-8 inline-flex h-10 items-center justify-center gap-2 border-2 px-[18px] font-pixel text-sm font-semibold tracking-[0.28px] transition-all active:translate-x-[2px] active:translate-y-[2px] ${
+        className={`mt-8 inline-flex h-10 items-center justify-center gap-2 border-2 px-[18px] font-sans text-sm font-semibold tracking-[0.28px] transition-all active:translate-x-[2px] active:translate-y-[2px] ${
           dark
             ? "border-white bg-white text-ink shadow-pixel-banana-sm hover:bg-surface-strong active:shadow-none"
-            : "border-primary bg-primary text-white shadow-pixel-sm hover:bg-primary-active active:shadow-none"
+            : "border-primary bg-primary text-on-primary shadow-pixel-sm hover:bg-primary-active active:shadow-none"
         }`}
       >
         {plan.cta} <ArrowRight size={16} />
@@ -162,7 +162,7 @@ export function FaqAccordion({ items }) {
               aria-expanded={isOpen}
               className="flex w-full items-center justify-between gap-4 py-5 text-left"
             >
-              <span className="font-pixel text-base font-semibold text-ink">{item.q}</span>
+              <span className="font-sans text-base font-semibold text-ink">{item.q}</span>
               <ChevronDown
                 size={18}
                 className={`shrink-0 text-body transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}

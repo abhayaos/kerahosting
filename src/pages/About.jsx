@@ -88,7 +88,7 @@ function About() {
             {values.map((v) => (
               <div key={v.title} className="border-2 border-hairline-strong bg-canvas p-6">
                 <span className="flex h-10 w-10 items-center justify-center bg-accent-banana border-2 border-ink text-ink"><v.icon size={19} /></span>
-                <h3 className="mt-4 font-pixel text-lg font-semibold text-ink">{v.title}</h3>
+                <h3 className="mt-4 font-sans text-lg font-semibold text-ink">{v.title}</h3>
                 <p className="mt-2 text-[15px] leading-6 text-body">{v.text}</p>
               </div>
             ))}

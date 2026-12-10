@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight, Sun, Moon } from "lucide-react";
 import { container } from "./ui.jsx";
 
 const navLinks = [
@@ -18,7 +18,7 @@ export function Logo() {
       <img
         src="/logo-mark.jpeg"
         alt="Kera Hosting pixel banana logo"
-        className="pixelated h-10 w-10 shrink-0 border-2 border-ink object-cover"
+        className="pixelated animate-floaty h-10 w-10 shrink-0 border-2 border-ink object-cover"
         width="40"
         height="40"
       />
@@ -26,6 +26,34 @@ export function Logo() {
         Kera<span className="text-text-link"> Hosting</span>
       </span>
     </Link>
+  );
+}
+
+export function ThemeToggle() {
+  const [dark, setDark] = useState(() =>
+    typeof document !== "undefined" ? document.documentElement.classList.contains("dark") : true
+  );
+
+  const toggle = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("kera-theme", next ? "dark" : "light");
+    } catch {
+      /* storage unavailable — theme still applies for this visit */
+    }
+  };
+
+  return (
+    <button
+      onClick={toggle}
+      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      title={dark ? "Light theme" : "Dark theme"}
+      className="flex h-10 w-10 shrink-0 items-center justify-center border-2 border-ink bg-canvas text-ink shadow-pixel-sm transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+    >
+      {dark ? <Sun size={18} /> : <Moon size={18} />}
+    </button>
   );
 }
 
@@ -56,25 +84,29 @@ function Navbar() {
           </div>
 
           <div className="hidden items-center gap-5 lg:flex">
+            <ThemeToggle />
             <Link to="/login" className="text-sm font-medium text-body transition-colors hover:text-ink">
               Log in
             </Link>
             <Link
               to="/register"
-              className="inline-flex h-10 items-center gap-1.5 border-2 border-primary bg-primary px-4 font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              className="inline-flex h-10 items-center gap-1.5 border-2 border-primary bg-primary px-4 font-sans text-sm font-semibold text-on-primary shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
             >
               Get started <ArrowRight size={16} />
             </Link>
           </div>
 
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-canvas text-ink shadow-pixel-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none lg:hidden"
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-canvas text-ink shadow-pixel-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+            >
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
 
         {isOpen && (
@@ -108,7 +140,7 @@ function Navbar() {
                 <Link
                   to="/register"
                   onClick={() => setIsOpen(false)}
-                  className="inline-flex h-11 items-center justify-center gap-1.5 border-2 border-primary bg-primary px-[18px] font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm"
+                  className="inline-flex h-11 items-center justify-center gap-1.5 border-2 border-primary bg-primary px-[18px] font-sans text-sm font-semibold text-on-primary shadow-pixel-banana-sm"
                 >
                   Get started <ArrowRight size={16} />
                 </Link>

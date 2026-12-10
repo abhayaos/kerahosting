@@ -95,7 +95,7 @@ function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 border-2 border-primary bg-primary px-[18px] font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:w-auto">
+                <button type="submit" className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 border-2 border-primary bg-primary px-[18px] font-sans text-sm font-semibold text-on-primary shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none sm:w-auto">
                   Send message <Send size={15} />
                 </button>
               </form>

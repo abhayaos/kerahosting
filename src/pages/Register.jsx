@@ -52,7 +52,7 @@ export default function Register() {
           </p>
         ) : null}
 
-        <button type="submit" className="mt-1 inline-flex h-11 items-center justify-center gap-2 border-2 border-primary bg-primary px-[18px] font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
+        <button type="submit" className="mt-1 inline-flex h-11 items-center justify-center gap-2 border-2 border-primary bg-primary px-[18px] font-sans text-sm font-semibold text-on-primary shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
           Create account <Check size={16} />
         </button>
         <p className="text-center text-[13px] text-muted">

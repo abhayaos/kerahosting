@@ -47,9 +47,9 @@ function Hosting() {
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {included.map((f) => (
-              <div key={f.title} className="border-2 border-hairline-strong bg-canvas p-6 shadow-card-hover">
+              <div key={f.title} className="border-2 border-hairline-strong bg-canvas p-6 shadow-card-hover transition-transform duration-200 hover:-translate-y-1 hover:shadow-pixel">
                 <span className="flex h-10 w-10 items-center justify-center bg-accent-banana border-2 border-ink text-ink"><f.icon size={19} /></span>
-                <h3 className="mt-4 font-pixel text-lg font-semibold text-ink">{f.title}</h3>
+                <h3 className="mt-4 font-sans text-lg font-semibold text-ink">{f.title}</h3>
                 <p className="mt-2 text-[15px] leading-6 text-body">{f.text}</p>
               </div>
             ))}
