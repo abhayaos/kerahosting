@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight, Check, Zap, ShieldCheck, DatabaseBackup, Globe2, Mail,
-  LifeBuoy, Search, Lock, Server, Activity, Rocket, Terminal, Lightbulb,
+  LifeBuoy, Search, Lock, Server, Activity, Rocket, Terminal,
 } from "lucide-react";
 import {
   container, Badge, PrimaryLink, SecondaryLink, SectionHeading,
@@ -120,6 +120,48 @@ function HeroSparks() {
   );
 }
 
+/* 8-bit pixel bulb used as the dot over the i in "ideas". X=banana, W=highlight, G=screw base. */
+const bulbPattern = [
+  "..XXX..",
+  ".XXXXX.",
+  "XXWXXXX",
+  "XXXXXXX",
+  "XXXXXXX",
+  ".XXXXX.",
+  "..XXX..",
+  "...X...",
+  "..GGG..",
+  "..GGG..",
+  "...G...",
+];
+const bulbColors = { X: "#ffd426", W: "#ffffff", G: "#8b95a7" };
+
+function PixelBulb() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 7 11"
+      shapeRendering="crispEdges"
+      className="animate-floaty absolute"
+      style={{
+        width: "0.38em",
+        height: "auto",
+        top: "-0.28em",
+        left: "50%",
+        marginLeft: "-0.19em",
+      }}
+    >
+      {bulbPattern.map((row, y) =>
+        row.split("").map((ch, x) =>
+          bulbColors[ch] ? (
+            <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={bulbColors[ch]} />
+          ) : null
+        )
+      )}
+    </svg>
+  );
+}
+
 /* ---------------------------------- Page ---------------------------------- */
 
 const features = [
@@ -177,12 +219,7 @@ function Home() {
             <span className="relative inline-block">
               <span aria-hidden="true">ı</span>
               <span className="sr-only">i</span>
-              <Lightbulb
-                aria-hidden="true"
-                className="animate-floaty absolute fill-accent-banana text-accent-banana"
-                style={{ width: "0.36em", height: "0.36em", top: "-0.04em", left: "50%", marginLeft: "-0.18em" }}
-                strokeWidth={2.6}
-              />
+              <PixelBulb />
             </span>deas deserve
             <span className="block">better hosting.</span>
           </h1>
