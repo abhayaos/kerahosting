@@ -44,7 +44,7 @@ export const plans = [
     features: [
       "10 websites",
       "50 GB NVMe storage",
-      "Free .com.np domain (1st year)",
+      "Free .com domain (1st year)",
       "Unlimited email accounts",
       "Daily backups",
       "Free CDN included",
@@ -77,18 +77,13 @@ export const stats = [
   { value: "99.9%", label: "Uptime SLA" },
   { value: "Rs. 99", label: "Plans from /month" },
   { value: "24/7", label: "Monitoring & security" },
-  { value: "30-day", label: "Money-back guarantee" },
+  { value: "Rs. 499", label: "Domains from /year (.lol)" },
 ];
 
 export const tlds = [
   { ext: ".com", price: 1499, note: "The classic, worldwide" },
-  { ext: ".com.np", price: 1000, note: "Nepal businesses" },
-  { ext: ".np", price: 750, note: "Short and local" },
-  { ext: ".org", price: 1299, note: "Communities & NGOs" },
-  { ext: ".net", price: 1399, note: "Tech & networks" },
-  { ext: ".io", price: 3999, note: "Developer favourites" },
-  { ext: ".me", price: 1899, note: "Personal brands" },
-  { ext: ".shop", price: 499, note: "Stores — promo price" },
+  { ext: ".ninja", price: 999, note: "Coders & creators" },
+  { ext: ".lol", price: 499, note: "Fun brands — promo price" },
 ];
 
 export const compareRows = [
@@ -96,7 +91,7 @@ export const compareRows = [
   { label: "NVMe storage", values: ["10 GB", "50 GB", "200 GB"] },
   { label: "Free SSL certificate", values: [true, true, true] },
   { label: "Email accounts", values: ["5", "Unlimited", "Unlimited"] },
-  { label: "Free domain (1st year)", values: [false, ".com.np", "Any single domain"] },
+  { label: "Free domain (1st year)", values: [false, ".com", "Any single domain"] },
   { label: "Backups", values: ["Weekly", "Daily", "Daily + off-site"] },
   { label: "CDN", values: [false, true, true] },
   { label: "Staging site", values: [false, true, true] },
@@ -111,16 +106,16 @@ export const faqs = [
     a: "Yes — plans are priced in NPR and we accept eSewa, Khalti, FonePay, and bank transfer alongside cards. Paid annually, every plan gets the lower yearly rate automatically.",
   },
   {
-    q: "Can I register a .np or .com.np domain with Kera?",
-    a: "Yes. .np and .com.np domains are available on every plan, and the Growth and Pro plans include a free domain for the first year. Domain prices are listed on our Domains page.",
+    q: "Can I use a free .np or .org.np domain with Kera?",
+    a: ".np and .org.np domains are issued free by the Nepal government, so we don't sell them. Register yours there, then point its DNS to Kera hosting at no extra cost. For paid domains we offer .com, .ninja, and .lol at transparent NPR prices — see our Domains page.",
   },
   {
     q: "Will you migrate my existing site for me?",
     a: "Yes, free. Tell us where your site lives today (cPanel, another host, or a blank server) and our team will move your files, database, and email — most migrations finish within a day.",
   },
   {
-    q: "What is the 30-day money-back guarantee?",
-    a: "If Kera isn't right for you in the first 30 days, email support and we'll refund your hosting payment in full — no questions, no forms. Domain registrations are refunded only before activation, per registry rules.",
+    q: "Can I cancel anytime?",
+    a: "Yes. Monthly plans can be cancelled anytime from your dashboard, and yearly plans simply stay active until the end of the paid period — no renewal charge, no exit forms. Domain registrations follow registry rules once activated.",
   },
   {
     q: "Is SSL really free?",

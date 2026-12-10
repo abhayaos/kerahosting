@@ -47,9 +47,9 @@ function Hosting() {
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {included.map((f) => (
-              <div key={f.title} className="rounded-card border border-hairline-strong bg-canvas p-6 transition-shadow hover:shadow-card-hover">
-                <span className="flex h-10 w-10 items-center justify-center rounded-btn bg-surface-strong text-ink"><f.icon size={19} /></span>
-                <h3 className="mt-4 text-lg font-semibold text-ink">{f.title}</h3>
+              <div key={f.title} className="border-2 border-hairline-strong bg-canvas p-6 shadow-card-hover">
+                <span className="flex h-10 w-10 items-center justify-center bg-accent-banana border-2 border-ink text-ink"><f.icon size={19} /></span>
+                <h3 className="mt-4 font-pixel text-lg font-semibold text-ink">{f.title}</h3>
                 <p className="mt-2 text-[15px] leading-6 text-body">{f.text}</p>
               </div>
             ))}
@@ -58,7 +58,7 @@ function Hosting() {
       </section>
 
       {/* Tech stack — dark code-style table */}
-      <section className="bg-canvas-soft py-24">
+      <section className="border-y-2 border-ink bg-canvas-soft py-24">
         <div className={`${container} grid items-center gap-10 lg:grid-cols-2`}>
           <div>
             <h2 className="display-lg text-ink">Under the hood</h2>
@@ -75,7 +75,7 @@ function Hosting() {
               ))}
             </ul>
           </div>
-          <div className="overflow-hidden rounded-panel bg-surface-dark font-mono text-[13px] shadow-card-hover">
+          <div className="overflow-hidden border-2 border-ink bg-surface-dark font-mono text-[13px] shadow-pixel-banana">
             <p className="border-b border-surface-dark-elevated px-5 py-3.5 text-white">stack.config — kera</p>
             <dl className="divide-y divide-surface-dark-elevated">
               {stack.map(([k, v]) => (
@@ -121,7 +121,7 @@ function Hosting() {
 
       <CtaBand
         title="Your site could be live today"
-        lead="Free migration, free SSL, and a 30-day money-back guarantee. Nothing to lose."
+        lead="Free migration and free SSL on every plan, with no setup fee."
         secondary={{ to: "/domains", label: "Find a domain" }}
       />
     </>

@@ -15,7 +15,7 @@ export default function Register() {
   return (
     <AuthShell
       title="Create your account"
-      subtitle="Start hosting in minutes. Free SSL and a 30-day money-back guarantee on every plan."
+      subtitle="Start hosting in minutes. Free SSL included on every plan — no setup fee."
       footer={<>Already have an account? <Link to="/login" className="font-medium text-text-link hover:underline">Log in</Link></>}
     >
       <form onSubmit={submit} className="flex flex-col gap-4">
@@ -41,18 +41,18 @@ export default function Register() {
         </div>
 
         <label className="flex cursor-pointer items-start gap-2 text-sm leading-5 text-body">
-          <input type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 rounded border-hairline-strong accent-black" />
+          <input type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 border-hairline-strong accent-black" />
           I agree to fair-use hosting — no spam, phishing, or illegal content.
         </label>
 
         {demo ? (
-          <p className="flex items-start gap-2 rounded-btn bg-surface-strong px-4 py-3 text-sm leading-5 text-ink">
+          <p className="flex items-start gap-2 border-2 border-ink bg-surface-strong px-4 py-3 text-sm leading-5 text-ink">
             <Info size={16} className="mt-0.5 shrink-0" />
             Accounts are launching soon. This form is a demo — contact us via the Contact page and we'll set you up manually today.
           </p>
         ) : null}
 
-        <button type="submit" className="mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-btn bg-primary px-[18px] text-sm font-medium text-white transition-colors hover:bg-primary-active">
+        <button type="submit" className="mt-1 inline-flex h-11 items-center justify-center gap-2 border-2 border-primary bg-primary px-[18px] font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
           Create account <Check size={16} />
         </button>
         <p className="text-center text-[13px] text-muted">

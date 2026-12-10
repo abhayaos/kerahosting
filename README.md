@@ -22,8 +22,8 @@ pnpm preview  # preview the production build
 |---|---|
 | `/` | Home — hero (dashboard mockup), features, workflow, pricing preview, domains, testimonials, FAQ |
 | `/hosting` | Web hosting — included features, tech stack, plans |
-| `/domains` | Domains — search demo, TLD price grid, FAQ |
-| `/pricing` | Pricing — monthly/yearly toggle, full comparison table, guarantee |
+| `/domains` | Domains — .com/.ninja/.lol search demo + prices (.np/.org.np are free from the Nepal govt), FAQ |
+| `/pricing` | Pricing — monthly/yearly toggle, full comparison table, FAQ |
 | `/about` | About Kera — story and values |
 | `/contact` | Contact — info cards + working form UI (no backend yet) |
 | `/login`, `/register` | Auth placeholders (no backend yet — show a demo notice) |
@@ -39,12 +39,12 @@ Change a price or email there and it updates everywhere.
 
 ## Design
 
-Expo-style design system, tokenized in `src/index.css` (`@theme`):
+8-bit pixel design system, tokenized in `src/index.css` (`@theme`), built around the Kera banana logo (`public/kerahosting.jpeg`, mark crop in `public/logo-mark.jpeg`):
 
-- Pure white canvas, sky-blue gradient wash **in the hero only**
-- Inter (display 600, tight tracking) + JetBrains Mono for code/terminal surfaces
-- Black primary CTAs at 8px radius (`rounded-btn`); pills reserved for badges
-- 12px cards (`rounded-card`), hairlines (`#f0f0f3` / `#dcdee0`), dark `#171717` featured surfaces
+- Pure white canvas with a **dithered sky-blue pixel wash** + 6-band rainbow pixel rule in hero bands / footer only
+- **Pixelify Sans** for display headings, badges, and buttons; Inter for body; JetBrains Mono for code/terminal surfaces
+- **0px corners everywhere** (no pills, no curves) — depth from 2px ink borders and hard `4px 4px 0` offset shadows (banana gold `#ffd426` on primary/dark elements)
+- Black primary CTAs, dark `#171717` featured surfaces, night `#071933` header band
 - 96px section rhythm (`py-24`), 1200px container
 
 ## Deployment

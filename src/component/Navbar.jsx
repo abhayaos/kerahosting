@@ -14,12 +14,16 @@ const navLinks = [
 
 export function Logo() {
   return (
-    <Link to="/" className="flex items-center gap-2" aria-label="Kera Hosting — home">
-      <span className="flex h-8 w-8 items-center justify-center rounded-btn bg-surface-dark text-lg font-bold text-white">
-        k
-      </span>
-      <span className="text-xl font-semibold tracking-tight text-ink">
-        kera<span className="text-text-link">.</span>
+    <Link to="/" className="flex items-center gap-2.5" aria-label="Kera Hosting — home">
+      <img
+        src="/logo-mark.jpeg"
+        alt="Kera Hosting pixel banana logo"
+        className="pixelated h-10 w-10 shrink-0 border-2 border-ink object-cover"
+        width="40"
+        height="40"
+      />
+      <span className="font-pixel text-[22px] leading-none font-semibold tracking-[0.28px] text-ink uppercase">
+        Kera<span className="text-text-link"> Hosting</span>
       </span>
     </Link>
   );
@@ -29,7 +33,7 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-hairline bg-canvas">
+    <header className="sticky top-0 z-50 w-full border-b-2 border-ink bg-canvas">
       <nav className={container}>
         <div className="flex h-16 items-center justify-between">
           <Logo />
@@ -42,7 +46,7 @@ function Navbar() {
                 end={link.path === "/"}
                 className={({ isActive }) =>
                   `text-sm font-medium transition-colors ${
-                    isActive ? "text-ink" : "text-body hover:text-ink"
+                    isActive ? "text-ink underline decoration-accent-banana decoration-[3px] underline-offset-4" : "text-body hover:text-ink"
                   }`
                 }
               >
@@ -57,7 +61,7 @@ function Navbar() {
             </Link>
             <Link
               to="/register"
-              className="inline-flex h-10 items-center gap-1.5 rounded-btn bg-primary px-[18px] text-sm font-medium text-white transition-colors hover:bg-primary-active"
+              className="inline-flex h-10 items-center gap-1.5 border-2 border-primary bg-primary px-4 font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
             >
               Get started <ArrowRight size={16} />
             </Link>
@@ -65,16 +69,16 @@ function Navbar() {
 
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="p-2 text-ink lg:hidden"
+            className="flex h-10 w-10 items-center justify-center border-2 border-ink bg-canvas text-ink shadow-pixel-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none lg:hidden"
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {isOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
 
         {isOpen && (
-          <div className="border-t border-hairline py-4 lg:hidden">
+          <div className="border-t-2 border-ink py-4 lg:hidden">
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <NavLink
@@ -83,8 +87,10 @@ function Navbar() {
                   end={link.path === "/"}
                   onClick={() => setIsOpen(false)}
                   className={({ isActive }) =>
-                    `rounded-btn px-3 py-2.5 text-sm font-medium ${
-                      isActive ? "bg-surface-strong text-ink" : "text-body hover:bg-canvas-soft"
+                    `border-2 px-3 py-2.5 text-sm font-medium ${
+                      isActive
+                        ? "border-ink bg-accent-banana text-ink"
+                        : "border-transparent text-body hover:bg-canvas-soft"
                     }`
                   }
                 >
@@ -102,7 +108,7 @@ function Navbar() {
                 <Link
                   to="/register"
                   onClick={() => setIsOpen(false)}
-                  className="inline-flex h-10 items-center justify-center gap-1.5 rounded-btn bg-primary px-[18px] text-sm font-medium text-white"
+                  className="inline-flex h-11 items-center justify-center gap-1.5 border-2 border-primary bg-primary px-[18px] font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm"
                 >
                   Get started <ArrowRight size={16} />
                 </Link>

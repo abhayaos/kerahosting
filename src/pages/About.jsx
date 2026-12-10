@@ -40,8 +40,8 @@ function About() {
               <p>
                 Kera is our answer — a small, independent hosting company based in
                 Kathmandu. We keep the platform simple on purpose: NVMe-backed
-                servers, free SSL and backups on every plan, .np and .com.np domains
-                alongside the classics, and a dashboard anyone can understand.
+                servers, free SSL and backups on every plan, .com, .ninja, and .lol domains
+                at honest NPR prices, and a dashboard anyone can understand.
               </p>
               <p>
                 Whether you're launching your first portfolio, moving a shop online,
@@ -51,8 +51,17 @@ function About() {
             </div>
           </div>
 
-          <div className="rounded-panel bg-surface-dark p-8 text-white">
-            <p className="font-mono text-[13px] text-accent-bright">our promise</p>
+          <div className="border-2 border-ink bg-surface-dark p-8 text-white shadow-pixel-banana">
+            <div className="flex items-center gap-4">
+              <img
+                src="/logo-mark.jpeg"
+                alt="Kera Hosting pixel banana logo"
+                className="pixelated h-16 w-16 shrink-0 border-2 border-white object-cover"
+                width="64"
+                height="64"
+              />
+              <p className="font-mono text-[13px] text-accent-bright">our promise</p>
+            </div>
             <p className="mt-4 text-[22px] leading-8 font-medium">
               “Simple pricing. Reliable hosting. Built for everyone.”
             </p>
@@ -63,7 +72,7 @@ function About() {
             <div className="mt-8 grid grid-cols-2 gap-5 border-t border-surface-dark-elevated pt-6">
               {stats.map((s) => (
                 <div key={s.label}>
-                  <p className="text-2xl font-semibold tracking-tight">{s.value}</p>
+                  <p className="font-pixel text-2xl font-semibold tracking-tight">{s.value}</p>
                   <p className="mt-0.5 text-[13px] text-on-dark-soft">{s.label}</p>
                 </div>
               ))}
@@ -72,14 +81,14 @@ function About() {
         </div>
       </section>
 
-      <section className="border-t border-hairline bg-canvas-soft py-24">
+      <section className="border-t-2 border-ink bg-canvas-soft py-24">
         <div className={container}>
           <SectionHeading eyebrow="What we believe" title="Three things we won't compromise" />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {values.map((v) => (
-              <div key={v.title} className="rounded-card border border-hairline-strong bg-canvas p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-btn bg-surface-strong text-ink"><v.icon size={19} /></span>
-                <h3 className="mt-4 text-lg font-semibold text-ink">{v.title}</h3>
+              <div key={v.title} className="border-2 border-hairline-strong bg-canvas p-6">
+                <span className="flex h-10 w-10 items-center justify-center bg-accent-banana border-2 border-ink text-ink"><v.icon size={19} /></span>
+                <h3 className="mt-4 font-pixel text-lg font-semibold text-ink">{v.title}</h3>
                 <p className="mt-2 text-[15px] leading-6 text-body">{v.text}</p>
               </div>
             ))}

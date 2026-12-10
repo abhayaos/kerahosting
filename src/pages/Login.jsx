@@ -29,20 +29,20 @@ export default function Login() {
 
         <div className="flex items-center justify-between text-sm">
           <label className="flex cursor-pointer items-center gap-2 text-body">
-            <input type="checkbox" defaultChecked className="h-4 w-4 rounded border-hairline-strong accent-black" />
+            <input type="checkbox" defaultChecked className="h-4 w-4 border-hairline-strong accent-black" />
             Remember me
           </label>
           <Link to="/contact" className="font-medium text-text-link hover:underline">Forgot password?</Link>
         </div>
 
         {demo ? (
-          <p className="flex items-start gap-2 rounded-btn bg-surface-strong px-4 py-3 text-sm leading-5 text-ink">
+          <p className="flex items-start gap-2 border-2 border-ink bg-surface-strong px-4 py-3 text-sm leading-5 text-ink">
             <Info size={16} className="mt-0.5 shrink-0" />
             Demo only for now — accounts aren't connected to a backend yet. Email us at the address on the Contact page to get started.
           </p>
         ) : null}
 
-        <button type="submit" className="mt-1 inline-flex h-11 items-center justify-center rounded-btn bg-primary px-[18px] text-sm font-medium text-white transition-colors hover:bg-primary-active">
+        <button type="submit" className="mt-1 inline-flex h-11 items-center justify-center border-2 border-primary bg-primary px-[18px] font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
           Log in
         </button>
       </form>

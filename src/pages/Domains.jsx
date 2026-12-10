@@ -25,11 +25,11 @@ const domainFaqs = [
   },
   {
     q: "Is WHOIS privacy really free?",
-    a: "Yes, on every domain. Your personal details stay out of public WHOIS records at no extra cost. (Note: .np registry rules may require verified details for registration.)",
+    a: "Yes, on every domain. Your personal details stay out of public WHOIS records at no extra cost.",
   },
   {
-    q: "What's the difference between .np and .com.np?",
-    a: ".np is Nepal's country-code domain — short and local. .com.np is the commercial namespace under it. Both are great for Nepali businesses; .com is best if your audience is worldwide.",
+    q: "What about .np and .org.np domains?",
+    a: "Those are issued free by the Nepal government, so we don't sell or charge for them. Register yours there, then point the DNS to your Kera hosting — we'll help you set it up for free.",
   },
 ];
 
@@ -62,7 +62,7 @@ function Domains() {
       <PageHero
         badge="Domains"
         title="Find a domain worth keeping"
-        lead=".com, .np, .com.np and more — transparent NPR pricing, free WHOIS privacy, and DNS handled for you."
+        lead=".com, .ninja, and .lol — transparent NPR pricing, free WHOIS privacy, and DNS handled for you."
       />
 
       <section className="pb-24">
@@ -75,10 +75,10 @@ function Domains() {
                 onChange={(e) => setName(e.target.value.replace(/[^a-z0-9-]/gi, ""))}
                 placeholder="yourbusiness"
                 aria-label="Domain name"
-                className="h-12 w-full rounded-btn border border-hairline-strong bg-canvas pr-4 pl-11 font-mono text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none"
+                className="h-12 w-full border-2 border-hairline-strong bg-canvas pr-4 pl-11 font-mono text-base text-ink placeholder:text-muted focus:border-ink focus:shadow-pixel-banana focus:outline-none"
               />
             </div>
-            <button type="submit" className="inline-flex h-12 shrink-0 items-center rounded-btn bg-primary px-6 text-sm font-medium text-white transition-colors hover:bg-primary-active">
+            <button type="submit" className="inline-flex h-12 shrink-0 items-center border-2 border-primary bg-primary px-6 font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
               Search
             </button>
           </form>
@@ -89,7 +89,7 @@ function Domains() {
               <p className="text-center text-sm text-body">
                 Results for <span className="font-mono font-medium text-ink">{searched}</span>
               </p>
-              <ul className="mt-4 divide-y divide-hairline rounded-panel border border-hairline-strong bg-canvas">
+              <ul className="mt-4 divide-y divide-hairline border-2 border-hairline-strong bg-canvas">
                 {results.map((r) => (
                   <li key={r.ext} className="flex flex-wrap items-center gap-3 px-5 py-4">
                     <span className="min-w-0 flex-1 font-mono text-[15px] text-ink">
@@ -97,17 +97,17 @@ function Domains() {
                       <span className="text-body">{r.ext}</span>
                     </span>
                     {r.available ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-strong px-2.5 py-1 text-xs font-medium text-success">
+                      <span className="inline-flex items-center gap-1.5 rounded-none bg-surface-strong px-2.5 py-1 text-xs font-medium text-success">
                         <Check size={13} /> Available
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-strong px-2.5 py-1 text-xs font-medium text-muted">
+                      <span className="inline-flex items-center gap-1.5 rounded-none bg-surface-strong px-2.5 py-1 text-xs font-medium text-muted">
                         <X size={13} /> Taken
                       </span>
                     )}
                     <span className="text-sm whitespace-nowrap text-body">{formatNPR(r.price)}/yr</span>
                     {r.available ? (
-                      <Link to="/register" className="inline-flex h-9 items-center gap-1.5 rounded-btn bg-primary px-4 text-sm font-medium text-white transition-colors hover:bg-primary-active">
+                      <Link to="/register" className="inline-flex h-9 items-center gap-1.5 border-2 border-primary bg-primary px-4 font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
                         Register <ArrowRight size={14} />
                       </Link>
                     ) : null}
@@ -127,12 +127,12 @@ function Domains() {
               title="Honest domain pricing"
               lead="The price you see is the price you renew at. Free WHOIS privacy on every domain."
             />
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {tlds.map((t) => (
-                <div key={t.ext} className="rounded-card border border-hairline-strong bg-canvas p-6 transition-shadow hover:shadow-card-hover">
+                <div key={t.ext} className="border-2 border-hairline-strong bg-canvas p-6 shadow-card-hover">
                   <p className="font-mono text-xl font-medium text-ink">{t.ext}</p>
                   <p className="mt-1 text-sm text-muted">{t.note}</p>
-                  <p className="mt-4 text-lg font-semibold text-ink">
+                  <p className="mt-4 font-pixel text-lg font-semibold text-ink">
                     {formatNPR(t.price)}<span className="text-sm font-normal text-body"> /year</span>
                   </p>
                 </div>
@@ -147,9 +147,9 @@ function Domains() {
               { icon: RefreshCw, title: "Easy transfers", text: "Moving to Kera? We handle the transfer, DNS, and email migration. Most transfers finish within a day." },
               { icon: Globe2, title: "DNS done for you", text: "Connecting your domain to Kera hosting takes one click — no record editing, no support tickets." },
             ].map((f) => (
-              <div key={f.title} className="rounded-card border border-hairline-strong bg-canvas p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-btn bg-surface-strong text-ink"><f.icon size={19} /></span>
-                <h3 className="mt-4 text-lg font-semibold text-ink">{f.title}</h3>
+              <div key={f.title} className="border-2 border-hairline-strong bg-canvas p-6">
+                <span className="flex h-10 w-10 items-center justify-center bg-accent-banana border-2 border-ink text-ink"><f.icon size={19} /></span>
+                <h3 className="mt-4 font-pixel text-lg font-semibold text-ink">{f.title}</h3>
                 <p className="mt-2 text-[15px] leading-6 text-body">{f.text}</p>
               </div>
             ))}
@@ -157,7 +157,7 @@ function Domains() {
         </div>
       </section>
 
-      <section className="border-t border-hairline bg-canvas-soft py-24">
+      <section className="border-t-2 border-ink bg-canvas-soft py-24">
         <div className={container}>
           <SectionHeading eyebrow="FAQ" title="Domain questions" />
           <div className="mx-auto mt-12 max-w-3xl">

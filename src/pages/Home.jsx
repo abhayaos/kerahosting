@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import {
   container, Badge, PrimaryLink, SecondaryLink, SectionHeading,
-  BillingToggle, PricingGrid, FaqAccordion, CtaBand,
+  BillingToggle, PricingGrid, FaqAccordion, CtaBand, RainbowRule,
 } from "../component/ui.jsx";
 import { stats, tlds, faqs, testimonials, formatNPR } from "../data/site.js";
 
@@ -14,20 +14,20 @@ import { stats, tlds, faqs, testimonials, formatNPR } from "../data/site.js";
 
 function DashboardMockup() {
   const sites = [
-    { domain: "yourshop.com.np", plan: "Growth", status: "Live" },
-    { domain: "portfolio.me", plan: "Starter", status: "Live" },
-    { domain: "ngo.org.np", plan: "Pro", status: "Live" },
+    { domain: "yourshop.com", plan: "Growth", status: "Live" },
+    { domain: "portfolio.ninja", plan: "Starter", status: "Live" },
+    { domain: "studio.lol", plan: "Pro", status: "Live" },
   ];
   return (
-    <div className="mx-auto mt-14 w-full max-w-4xl overflow-hidden rounded-panel border border-hairline-strong bg-canvas text-left shadow-[0_8px_40px_rgba(23,23,23,0.08)]">
+    <div className="mx-auto mt-14 w-full max-w-4xl overflow-hidden border-2 border-ink bg-canvas text-left shadow-pixel-lg">
       {/* Browser chrome */}
-      <div className="flex items-center gap-3 border-b border-hairline px-4 py-3">
+      <div className="flex items-center gap-3 border-b-2 border-ink bg-surface-night px-4 py-3">
         <span className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-hairline-strong" />
-          <span className="h-2.5 w-2.5 rounded-full bg-hairline-strong" />
-          <span className="h-2.5 w-2.5 rounded-full bg-hairline-strong" />
+          <span className="h-3 w-3 border border-ink bg-rainbow-red" />
+          <span className="h-3 w-3 border border-ink bg-accent-banana" />
+          <span className="h-3 w-3 border border-ink bg-rainbow-green" />
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-btn bg-surface-strong px-3 py-1 font-mono text-xs text-body">
+        <span className="inline-flex items-center gap-1.5 border border-hairline-strong bg-surface-dark-elevated px-3 py-1 font-mono text-xs text-on-dark-soft">
           <Lock size={11} /> app.kerahosting.com/dashboard
         </span>
       </div>
@@ -40,13 +40,13 @@ function DashboardMockup() {
           </p>
           <ul className="mt-4 flex flex-col gap-3">
             {sites.map((s) => (
-              <li key={s.domain} className="flex items-center justify-between rounded-btn border border-hairline px-3.5 py-3">
+              <li key={s.domain} className="flex items-center justify-between border border-hairline px-3.5 py-3">
                 <div>
                   <p className="font-mono text-[13px] text-ink">{s.domain}</p>
                   <p className="text-xs text-muted">{s.plan} plan</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-success">
-                  <span className="h-1.5 w-1.5 rounded-full bg-success" /> {s.status}
+                  <span className="h-1.5 w-1.5 rounded-none bg-success" /> {s.status}
                 </span>
               </li>
             ))}
@@ -64,17 +64,17 @@ function DashboardMockup() {
               { label: "Visitors", value: "48.2k" },
               { label: "Load time", value: "0.4s" },
             ].map((s) => (
-              <div key={s.label} className="rounded-btn bg-canvas-soft px-3 py-3">
-                <p className="text-lg font-semibold tracking-tight text-ink">{s.value}</p>
+              <div key={s.label} className="bg-canvas-soft px-3 py-3">
+                <p className="font-pixel text-lg font-semibold tracking-tight text-ink">{s.value}</p>
                 <p className="text-xs text-muted">{s.label}</p>
               </div>
             ))}
           </div>
 
-          <div className="mt-4 rounded-card bg-surface-dark p-4 font-mono text-[13px] leading-6 text-on-dark-soft">
+          <div className="mt-4 border-2 border-ink bg-surface-dark p-4 font-mono text-[13px] leading-6 text-on-dark-soft shadow-pixel-sm">
             <p className="flex items-center gap-2 text-white"><Terminal size={13} /> Deploy</p>
             <p><span className="text-accent-bright">$</span> kera deploy --production</p>
-            <p><span className="text-success">✓</span> Live at yourshop.com.np <span className="text-muted">(312ms)</span></p>
+            <p><span className="text-success">✓</span> Live at yourshop.com <span className="text-muted">(312ms)</span></p>
           </div>
 
           <p className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-ink">
@@ -103,11 +103,11 @@ const features = [
   },
   {
     icon: Globe2, title: "Domains in minutes",
-    text: "Register .com, .np, .com.np and more with transparent NPR pricing. No hidden renewal jumps, ever.",
+    text: "Register .com, .ninja, and .lol domains with transparent NPR pricing. No hidden renewal jumps, ever.",
   },
   {
     icon: Mail, title: "Professional email",
-    text: "Email at your own domain — hello@yoursite.com.np — with spam filtering and webmail included.",
+    text: "Email at your own domain — hello@yourbusiness.com — with spam filtering and webmail included.",
   },
   {
     icon: LifeBuoy, title: "Support in your language",
@@ -136,7 +136,7 @@ function Home() {
       {/* Hero */}
       <section className="hero-sky overflow-hidden">
         <div className={`${container} flex flex-col items-center pt-20 pb-16 text-center lg:pt-24`}>
-          <Badge><span className="h-1.5 w-1.5 rounded-full bg-success" /> Hosting company based in Nepal</Badge>
+          <Badge><span className="h-1.5 w-1.5 rounded-none bg-success" /> Hosting company based in Nepal</Badge>
           <h1 className="display-mega mt-6 max-w-3xl text-ink">
             Your ideas deserve
             <span className="block">better hosting.</span>
@@ -150,16 +150,17 @@ function Home() {
             <SecondaryLink to="/pricing">Explore plans</SecondaryLink>
           </div>
           <p className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-muted">
-            {["Free SSL included", "No setup fee", "30-day money-back guarantee"].map((t) => (
+            {["Free SSL included", "No setup fee", "Free migration included"].map((t) => (
               <span key={t} className="inline-flex items-center gap-1.5"><Check size={14} className="text-success" />{t}</span>
             ))}
           </p>
           <DashboardMockup />
         </div>
+        <RainbowRule />
       </section>
 
       {/* Stats */}
-      <section className="border-y border-hairline">
+      <section className="border-b-2 border-ink">
         <div className={`${container} grid grid-cols-2 gap-8 py-12 lg:grid-cols-4`}>
           {stats.map((s) => (
             <div key={s.label} className="text-center">
@@ -180,11 +181,11 @@ function Home() {
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => (
-              <div key={f.title} className="rounded-card border border-hairline-strong bg-canvas p-6 transition-shadow hover:shadow-card-hover">
-                <span className="flex h-10 w-10 items-center justify-center rounded-btn bg-surface-strong text-ink">
+              <div key={f.title} className="border-2 border-hairline-strong bg-canvas p-6 shadow-card-hover">
+                <span className="flex h-10 w-10 items-center justify-center bg-accent-banana border-2 border-ink text-ink">
                   <f.icon size={19} />
                 </span>
-                <h3 className="mt-4 text-lg font-semibold text-ink">{f.title}</h3>
+                <h3 className="mt-4 font-pixel text-lg font-semibold text-ink">{f.title}</h3>
                 <p className="mt-2 text-[15px] leading-6 text-body">{f.text}</p>
               </div>
             ))}
@@ -193,7 +194,7 @@ function Home() {
       </section>
 
       {/* Developer / dark section */}
-      <section className="bg-canvas-soft py-24">
+      <section className="border-y-2 border-ink bg-canvas-soft py-24">
         <div className={`${container} grid items-center gap-10 lg:grid-cols-2`}>
           <div>
             <Badge>For developers</Badge>
@@ -214,7 +215,7 @@ function Home() {
               <SecondaryLink to="/hosting">See hosting features <ArrowRight size={16} /></SecondaryLink>
             </div>
           </div>
-          <div className="rounded-panel bg-surface-dark p-6 font-mono text-[13px] leading-7 text-on-dark-soft shadow-card-hover">
+          <div className="border-2 border-ink bg-surface-dark p-6 font-mono text-[13px] leading-7 text-on-dark-soft shadow-pixel-banana">
             <p className="flex items-center gap-2 border-b border-surface-dark-elevated pb-3 text-white">
               <Terminal size={14} /> terminal — kera
             </p>
@@ -222,7 +223,7 @@ function Home() {
             <p><span className="text-success">✓</span> Building your site…</p>
             <p><span className="text-success">✓</span> SSL installed · CDN enabled</p>
             <p><span className="text-success">✓</span> Backups scheduled (daily)</p>
-            <p className="text-white">→ Live at yoursite.com.np in 48s</p>
+            <p className="text-white">→ Live at yourbusiness.com in 48s</p>
             <p className="pt-3 text-[#6b7280]"># …and support replies in Nepali when you need them</p>
           </div>
         </div>
@@ -238,11 +239,11 @@ function Home() {
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {steps.map((s) => (
-              <div key={s.n} className="rounded-card border border-hairline-strong bg-canvas p-6">
-                <span className="flex h-8 w-8 items-center justify-center rounded-btn bg-surface-strong font-mono text-[13px] font-medium text-ink">
+              <div key={s.n} className="border-2 border-hairline-strong bg-canvas p-6">
+                <span className="flex h-8 w-8 items-center justify-center bg-accent-banana border-2 border-ink font-mono text-[13px] font-medium text-ink">
                   {s.n}
                 </span>
-                <h3 className="mt-4 text-lg font-semibold text-ink">{s.title}</h3>
+                <h3 className="mt-4 font-pixel text-lg font-semibold text-ink">{s.title}</h3>
                 <p className="mt-2 text-[15px] leading-6 text-body">{s.text}</p>
               </div>
             ))}
@@ -251,7 +252,7 @@ function Home() {
       </section>
 
       {/* Pricing preview */}
-      <section className="border-t border-hairline bg-canvas-soft py-24">
+      <section className="border-t-2 border-ink bg-canvas-soft py-24">
         <div className={container}>
           <SectionHeading
             eyebrow="Pricing"
@@ -287,16 +288,16 @@ function Home() {
                 onChange={(e) => setDomainQuery(e.target.value)}
                 placeholder="yourbusiness"
                 aria-label="Domain name to search"
-                className="h-11 w-full rounded-btn border border-hairline-strong bg-canvas pr-4 pl-11 font-mono text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none"
+                className="h-11 w-full border-2 border-hairline-strong bg-canvas pr-4 pl-11 font-mono text-base text-ink placeholder:text-muted focus:border-ink focus:shadow-pixel-banana focus:outline-none"
               />
             </div>
-            <button type="submit" className="inline-flex h-11 shrink-0 items-center rounded-btn bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary-active">
+            <button type="submit" className="inline-flex h-11 shrink-0 items-center border-2 border-primary bg-primary px-5 font-pixel text-sm font-semibold text-white shadow-pixel-banana-sm transition-all hover:bg-primary-active active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">
               Search
             </button>
           </form>
           <div className="mt-8 flex flex-wrap justify-center gap-2.5">
             {tlds.slice(0, 6).map((t) => (
-              <span key={t.ext} className="rounded-full border border-hairline-strong bg-canvas px-3.5 py-1.5 font-mono text-[13px] text-body">
+              <span key={t.ext} className="rounded-none border-2 border-hairline-strong bg-canvas px-3.5 py-1.5 font-mono text-[13px] text-body">
                 {t.ext} <span className="text-ink">{formatNPR(t.price)}/yr</span>
               </span>
             ))}
@@ -305,12 +306,12 @@ function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="border-t border-hairline bg-canvas-soft py-24">
+      <section className="border-t-2 border-ink bg-canvas-soft py-24">
         <div className={container}>
           <SectionHeading eyebrow="Loved locally" title="From Kathmandu to Pokhara" />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {testimonials.map((t) => (
-              <figure key={t.name} className="flex flex-col rounded-card border border-hairline-strong bg-canvas p-6">
+              <figure key={t.name} className="flex flex-col border-2 border-hairline-strong bg-canvas p-6">
                 <blockquote className="flex-1 text-[15px] leading-6 text-body">“{t.quote}”</blockquote>
                 <figcaption className="mt-5 border-t border-hairline pt-4">
                   <p className="text-sm font-semibold text-ink">{t.name}</p>
