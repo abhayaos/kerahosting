@@ -1,42 +1,347 @@
-import React from 'react'
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  ArrowRight, Check, Zap, ShieldCheck, DatabaseBackup, Globe2, Mail,
+  LifeBuoy, Search, Lock, Server, Activity, Rocket, Terminal,
+} from "lucide-react";
+import {
+  container, Badge, PrimaryLink, SecondaryLink, SectionHeading,
+  BillingToggle, PricingGrid, FaqAccordion, CtaBand,
+} from "../component/ui.jsx";
+import { stats, tlds, faqs, testimonials, formatNPR } from "../data/site.js";
 
-function Home() {
+/* ---------------------------------- Hero mockup ---------------------------------- */
+
+function DashboardMockup() {
+  const sites = [
+    { domain: "yourshop.com.np", plan: "Growth", status: "Live" },
+    { domain: "portfolio.me", plan: "Starter", status: "Live" },
+    { domain: "ngo.org.np", plan: "Pro", status: "Live" },
+  ];
   return (
-   <>
-<main className="max-w-2xl px-12 mt-12">
-  <div className="inline-flex items-center gap-2 rounded-full border border-[#D8C6FB] bg-[#F5F0FF] px-4 py-2">
-    <span className="h-2 w-2 rounded-full bg-[#8B5CF6]"></span>
-    <p className="text-sm font-medium text-[#6941A5]">
-      Hosting company based in Nepal
-    </p>
-  </div>
+    <div className="mx-auto mt-14 w-full max-w-4xl overflow-hidden rounded-panel border border-hairline-strong bg-canvas text-left shadow-[0_8px_40px_rgba(23,23,23,0.08)]">
+      {/* Browser chrome */}
+      <div className="flex items-center gap-3 border-b border-hairline px-4 py-3">
+        <span className="flex gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-hairline-strong" />
+          <span className="h-2.5 w-2.5 rounded-full bg-hairline-strong" />
+          <span className="h-2.5 w-2.5 rounded-full bg-hairline-strong" />
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-btn bg-surface-strong px-3 py-1 font-mono text-xs text-body">
+          <Lock size={11} /> app.kerahosting.com/dashboard
+        </span>
+      </div>
 
-  <h1 className="mt-7 text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] text-black">
-    Your ideas deserve
-    <span className="block text-[#8B5CF6]">better hosting.</span>
-  </h1>
+      <div className="grid md:grid-cols-[1fr_1.2fr]">
+        {/* Sites */}
+        <div className="border-b border-hairline p-5 md:border-r md:border-b-0">
+          <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.88px] text-muted uppercase">
+            <Server size={13} /> Your websites
+          </p>
+          <ul className="mt-4 flex flex-col gap-3">
+            {sites.map((s) => (
+              <li key={s.domain} className="flex items-center justify-between rounded-btn border border-hairline px-3.5 py-3">
+                <div>
+                  <p className="font-mono text-[13px] text-ink">{s.domain}</p>
+                  <p className="text-xs text-muted">{s.plan} plan</p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-success">
+                  <span className="h-1.5 w-1.5 rounded-full bg-success" /> {s.status}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-  <p className="mt-6 max-w-xl text-lg leading-8 text-gray-500">
-    Launch your website with reliable, fast, and affordable hosting.
-    Everything you need to take your ideas online, all in one place.
-  </p>
+        {/* Stats + deploy */}
+        <div className="p-5">
+          <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.88px] text-muted uppercase">
+            <Activity size={13} /> This month
+          </p>
+          <div className="mt-4 grid grid-cols-3 gap-3">
+            {[
+              { label: "Uptime", value: "99.98%" },
+              { label: "Visitors", value: "48.2k" },
+              { label: "Load time", value: "0.4s" },
+            ].map((s) => (
+              <div key={s.label} className="rounded-btn bg-canvas-soft px-3 py-3">
+                <p className="text-lg font-semibold tracking-tight text-ink">{s.value}</p>
+                <p className="text-xs text-muted">{s.label}</p>
+              </div>
+            ))}
+          </div>
 
-  <div className="mt-8 flex flex-wrap gap-4">
-    <button className="rounded-full bg-black px-7 py-3.5 text-white font-semibold hover:bg-gray-800 transition">
-      Get Started →
-    </button>
+          <div className="mt-4 rounded-card bg-surface-dark p-4 font-mono text-[13px] leading-6 text-on-dark-soft">
+            <p className="flex items-center gap-2 text-white"><Terminal size={13} /> Deploy</p>
+            <p><span className="text-accent-bright">$</span> kera deploy --production</p>
+            <p><span className="text-success">✓</span> Live at yourshop.com.np <span className="text-muted">(312ms)</span></p>
+          </div>
 
-    <button className="rounded-full border border-gray-300 px-7 py-3.5 font-semibold text-black hover:bg-gray-100 transition">
-      Explore Plans
-    </button>
-  </div>
-
-  <p className="mt-5 text-sm text-gray-400">
-    Simple pricing. Reliable hosting. Built for everyone.
-  </p>
-</main>
-   </>
-  )
+          <p className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-ink">
+            <Rocket size={15} className="text-text-link" /> Last deploy: 2 minutes ago — no downtime
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }
 
-export default Home
+/* ---------------------------------- Page ---------------------------------- */
+
+const features = [
+  {
+    icon: Zap, title: "Fast by default",
+    text: "NVMe storage, HTTP/3, and an included CDN on Growth and Pro. Your pages load in milliseconds, not seconds.",
+  },
+  {
+    icon: ShieldCheck, title: "Free SSL & security",
+    text: "Every plan includes an auto-renewing SSL certificate, malware scanning, and DDoS protection out of the box.",
+  },
+  {
+    icon: DatabaseBackup, title: "Backups you can trust",
+    text: "Automatic backups on every plan — daily on Growth and Pro — with one-click restore when you need it.",
+  },
+  {
+    icon: Globe2, title: "Domains in minutes",
+    text: "Register .com, .np, .com.np and more with transparent NPR pricing. No hidden renewal jumps, ever.",
+  },
+  {
+    icon: Mail, title: "Professional email",
+    text: "Email at your own domain — hello@yoursite.com.np — with spam filtering and webmail included.",
+  },
+  {
+    icon: LifeBuoy, title: "Support in your language",
+    text: "Real humans in Kathmandu, in English and Nepali. We'll help with migration, DNS, and setup — not just billing.",
+  },
+];
+
+const steps = [
+  { n: "01", title: "Pick a plan", text: "Start at Rs. 99/month. Every plan includes SSL, backups, and unlimited bandwidth for fair use." },
+  { n: "02", title: "Connect your domain", text: "Register a new domain, or bring your own. Already hosted elsewhere? We'll migrate your site for free." },
+  { n: "03", title: "Go live", text: "Install WordPress in one click, deploy with Git, or upload your files. Most sites are live within the hour." },
+];
+
+function Home() {
+  const [billing, setBilling] = useState("yearly");
+  const [domainQuery, setDomainQuery] = useState("");
+  const navigate = useNavigate();
+
+  const searchDomain = (e) => {
+    e.preventDefault();
+    navigate(domainQuery.trim() ? `/domains?q=${encodeURIComponent(domainQuery.trim())}` : "/domains");
+  };
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="hero-sky overflow-hidden">
+        <div className={`${container} flex flex-col items-center pt-20 pb-16 text-center lg:pt-24`}>
+          <Badge><span className="h-1.5 w-1.5 rounded-full bg-success" /> Hosting company based in Nepal</Badge>
+          <h1 className="display-mega mt-6 max-w-3xl text-ink">
+            Your ideas deserve
+            <span className="block">better hosting.</span>
+          </h1>
+          <p className="mt-5 max-w-xl text-base leading-6 text-body lg:text-lg">
+            Launch your website with reliable, fast, and affordable hosting in
+            NPR. Everything you need to take your ideas online, in one place.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <PrimaryLink to="/register">Get started <ArrowRight size={16} /></PrimaryLink>
+            <SecondaryLink to="/pricing">Explore plans</SecondaryLink>
+          </div>
+          <p className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-muted">
+            {["Free SSL included", "No setup fee", "30-day money-back guarantee"].map((t) => (
+              <span key={t} className="inline-flex items-center gap-1.5"><Check size={14} className="text-success" />{t}</span>
+            ))}
+          </p>
+          <DashboardMockup />
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="border-y border-hairline">
+        <div className={`${container} grid grid-cols-2 gap-8 py-12 lg:grid-cols-4`}>
+          {stats.map((s) => (
+            <div key={s.label} className="text-center">
+              <p className="text-3xl font-semibold tracking-tight text-ink">{s.value}</p>
+              <p className="mt-1 text-sm text-body">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="py-24">
+        <div className={container}>
+          <SectionHeading
+            eyebrow="Why Kera"
+            title="Everything you need, nothing you don't"
+            lead="One simple platform for your website, domain, and email — with honest NPR pricing and support that speaks your language."
+          />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((f) => (
+              <div key={f.title} className="rounded-card border border-hairline-strong bg-canvas p-6 transition-shadow hover:shadow-card-hover">
+                <span className="flex h-10 w-10 items-center justify-center rounded-btn bg-surface-strong text-ink">
+                  <f.icon size={19} />
+                </span>
+                <h3 className="mt-4 text-lg font-semibold text-ink">{f.title}</h3>
+                <p className="mt-2 text-[15px] leading-6 text-body">{f.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Developer / dark section */}
+      <section className="bg-canvas-soft py-24">
+        <div className={`${container} grid items-center gap-10 lg:grid-cols-2`}>
+          <div>
+            <Badge>For developers</Badge>
+            <h2 className="display-lg mt-4 text-ink">Deploy in minutes, not weekends</h2>
+            <p className="mt-4 max-w-lg text-base leading-6 text-body">
+              Git deploys, staging sites, and a proper terminal when you want it —
+              with the simplicity first-timers need. Growth and Pro include staging,
+              and Pro adds Git-based deploys.
+            </p>
+            <ul className="mt-6 flex flex-col gap-3">
+              {["Staging site for every project (Growth & Pro)", "PHP, Node.js, MySQL & PostgreSQL ready", "SSH access and cron on Pro"].map((t) => (
+                <li key={t} className="flex items-start gap-2.5 text-[15px] text-body">
+                  <Check size={17} className="mt-0.5 shrink-0 text-ink" /> {t}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <SecondaryLink to="/hosting">See hosting features <ArrowRight size={16} /></SecondaryLink>
+            </div>
+          </div>
+          <div className="rounded-panel bg-surface-dark p-6 font-mono text-[13px] leading-7 text-on-dark-soft shadow-card-hover">
+            <p className="flex items-center gap-2 border-b border-surface-dark-elevated pb-3 text-white">
+              <Terminal size={14} /> terminal — kera
+            </p>
+            <p className="pt-3"><span className="text-accent-bright">$</span> kera deploy --production</p>
+            <p><span className="text-success">✓</span> Building your site…</p>
+            <p><span className="text-success">✓</span> SSL installed · CDN enabled</p>
+            <p><span className="text-success">✓</span> Backups scheduled (daily)</p>
+            <p className="text-white">→ Live at yoursite.com.np in 48s</p>
+            <p className="pt-3 text-[#6b7280]"># …and support replies in Nepali when you need them</p>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="py-24">
+        <div className={container}>
+          <SectionHeading
+            eyebrow="Getting started"
+            title="Live in three steps"
+            lead="No setup fees, no surprise renewals. Most websites are online within the hour."
+          />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {steps.map((s) => (
+              <div key={s.n} className="rounded-card border border-hairline-strong bg-canvas p-6">
+                <span className="flex h-8 w-8 items-center justify-center rounded-btn bg-surface-strong font-mono text-[13px] font-medium text-ink">
+                  {s.n}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold text-ink">{s.title}</h3>
+                <p className="mt-2 text-[15px] leading-6 text-body">{s.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing preview */}
+      <section className="border-t border-hairline bg-canvas-soft py-24">
+        <div className={container}>
+          <SectionHeading
+            eyebrow="Pricing"
+            title="Simple pricing in rupees"
+            lead="Start free-domain eligible plans from Rs. 99/month. Pay with eSewa, Khalti, FonePay, or card. Cancel anytime."
+          />
+          <div className="mt-8 text-center">
+            <BillingToggle billing={billing} setBilling={setBilling} />
+          </div>
+          <div className="mt-10">
+            <PricingGrid billing={billing} />
+          </div>
+          <p className="mt-8 text-center text-sm text-body">
+            Not sure which plan fits?{" "}
+            <Link to="/pricing" className="font-medium text-text-link hover:underline">Compare all features</Link>
+          </p>
+        </div>
+      </section>
+
+      {/* Domains teaser */}
+      <section className="py-24">
+        <div className={`${container} flex flex-col items-center text-center`}>
+          <SectionHeading
+            eyebrow="Domains"
+            title="Find your perfect domain"
+            lead="Transparent NPR pricing, free WHOIS privacy, and DNS setup handled for you."
+          />
+          <form onSubmit={searchDomain} className="mt-10 flex w-full max-w-xl gap-2">
+            <div className="relative flex-1">
+              <Search size={17} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted" />
+              <input
+                value={domainQuery}
+                onChange={(e) => setDomainQuery(e.target.value)}
+                placeholder="yourbusiness"
+                aria-label="Domain name to search"
+                className="h-11 w-full rounded-btn border border-hairline-strong bg-canvas pr-4 pl-11 font-mono text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none"
+              />
+            </div>
+            <button type="submit" className="inline-flex h-11 shrink-0 items-center rounded-btn bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary-active">
+              Search
+            </button>
+          </form>
+          <div className="mt-8 flex flex-wrap justify-center gap-2.5">
+            {tlds.slice(0, 6).map((t) => (
+              <span key={t.ext} className="rounded-full border border-hairline-strong bg-canvas px-3.5 py-1.5 font-mono text-[13px] text-body">
+                {t.ext} <span className="text-ink">{formatNPR(t.price)}/yr</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="border-t border-hairline bg-canvas-soft py-24">
+        <div className={container}>
+          <SectionHeading eyebrow="Loved locally" title="From Kathmandu to Pokhara" />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {testimonials.map((t) => (
+              <figure key={t.name} className="flex flex-col rounded-card border border-hairline-strong bg-canvas p-6">
+                <blockquote className="flex-1 text-[15px] leading-6 text-body">“{t.quote}”</blockquote>
+                <figcaption className="mt-5 border-t border-hairline pt-4">
+                  <p className="text-sm font-semibold text-ink">{t.name}</p>
+                  <p className="text-sm text-muted">{t.role}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-24">
+        <div className={container}>
+          <SectionHeading eyebrow="FAQ" title="Questions, answered" />
+          <div className="mx-auto mt-12 max-w-3xl">
+            <FaqAccordion items={faqs.slice(0, 4)} />
+            <p className="mt-6 text-center text-sm text-body">
+              Still curious? <Link to="/contact" className="font-medium text-text-link hover:underline">Talk to our team</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand
+        title="Ready to put your idea online?"
+        lead="Join Kera Hosting today — free SSL, daily backups, and honest NPR pricing from day one."
+        secondary={{ to: "/pricing", label: "Explore plans" }}
+      />
+    </>
+  );
+}
+
+export default Home;

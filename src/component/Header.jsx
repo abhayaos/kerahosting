@@ -1,16 +1,22 @@
-import React from 'react'
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 
 function Header() {
   return (
-   <>
-    <main className="bg-gray-100 py-3 px-4 text-center">
-       <div className="flex text-center gap-[4px] items-center justify-center">
-         <p>Get free hosting for your website as a first-time user!</p>
-        <a href="#" className='underline text-[blue]'>Apply Now</a>
-       </div>
-    </main>
-   </>
-  )
+    <div className="bg-surface-dark px-4 py-2.5 text-center">
+      <p className="text-sm text-on-dark-soft">
+        Get{" "}
+        <span className="font-medium text-white">free hosting for your first website</span>{" "}
+        as a first-time user.
+        <Link
+          to="/register"
+          className="ml-2 inline-flex items-center gap-1 font-medium text-accent-bright hover:underline"
+        >
+          Apply now <ArrowRight size={14} />
+        </Link>
+      </p>
+    </div>
+  );
 }
 
-export default Header
+export default Header;
