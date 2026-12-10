@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowRight, Check, Zap, ShieldCheck, DatabaseBackup, Globe2, Mail,
-  LifeBuoy, Search, Lock, Server, Activity, Rocket, Terminal,
+  LifeBuoy, Search, Lock, Server, Activity, Rocket, Terminal, Lightbulb,
 } from "lucide-react";
 import {
   container, Badge, PrimaryLink, SecondaryLink, SectionHeading,
@@ -173,7 +173,17 @@ function Home() {
         <div className={`${container} flex flex-col items-center pt-20 pb-16 text-center lg:pt-24`}>
           <Badge><span className="h-1.5 w-1.5 rounded-none bg-success" /> Hosting company based in Nepal</Badge>
           <h1 className="display-mega mt-6 max-w-3xl text-ink">
-            Your ideas deserve
+            <span className="text-accent-banana">Your</span>{" "}
+            <span className="relative inline-block">
+              <span aria-hidden="true">ı</span>
+              <span className="sr-only">i</span>
+              <Lightbulb
+                aria-hidden="true"
+                className="animate-floaty absolute fill-accent-banana text-accent-banana"
+                style={{ width: "0.36em", height: "0.36em", top: "-0.04em", left: "50%", marginLeft: "-0.18em" }}
+                strokeWidth={2.6}
+              />
+            </span>deas deserve
             <span className="block">better hosting.</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-6 text-body lg:text-lg">
